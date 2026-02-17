@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CUTTING EDGE SOLUTIONS</title>
+    <a href="https://i.ibb.co/MxM2jmWY/creative.png"></a>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- General Reset & Variables --- */
+        :root {
+            --primary-color: #2563eb; /* Royal Blue */
+            --secondary-color: #1e293b; /* Dark Slate */
+            --accent-color: #3b82f6; /* Lighter Blue */
+            --bg-color: #f8fafc; /* Very Light Grey */
+            --card-bg: #ffffff;
+            --text-color: #475569;
+            --light-text: #94a3b8;
+            --heading-color: #0f172a; /* Black/Dark Color */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- LOGO STYLING --- */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Space between image and text */
+        }
+
+        .logo img {
+            height: 45px; 
+            width: auto;
+            /* Blue Filter for the Image */
+            filter: brightness(0) saturate(100%) invert(32%) sepia(68%) saturate(2788%) hue-rotate(209deg) brightness(96%) contrast(94%);
+        }
+
+        /* Logo Text Styling */
+        .logo-text {
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.2;
+            display: flex;
+            flex-direction: column; /* Stacks text on mobile if needed, or row for desktop */
+        }
+
+        @media (min-width: 768px) {
+            .logo-text { flex-direction: row; gap: 6px; align-items: baseline; }
+        }
+
+        .brand-blue {
+            color: var(--primary-color);
+            text-transform: uppercase; /* Forces CAPITAL LETTERS */
+        }
+
+        .brand-black {
+            color: var(--heading-color); /* Black */
+            text-transform: lowercase; /* Forces small letters */
+            font-weight: 600;
+        }
+
+        /* --- Navigation Links --- */
+        .nav-links { display: flex; gap: 2rem; }
+        
+        .nav-links a {
+            font-weight: 600;
+            color: var(--secondary-color);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary-color); }
+        .nav-links .btn-contact {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+        }
+        .nav-links .btn-contact:hover { background-color: #1d4ed8; }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #0f172a 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-color);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #cbd5e1; 
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-outline { border: 2px solid white; color: white; }
+        .btn-outline:hover { background-color: white; color: var(--secondary-color); }
+
+        /* --- Features Section --- */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-size: 2.2rem; color: var(--heading-color); margin-bottom: 1rem; }
+        .section-header p { color: var(--text-color); max-width: 600px; margin: 0 auto; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 { margin-bottom: 1rem; color: var(--heading-color); }
+
+        /* --- Quick Services Preview --- */
+        .services-preview {
+            background-color: white;
+        }
+
+        .services-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .service-mini {
+            padding: 2rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .service-mini:hover { border-color: var(--primary-color); }
+        .service-mini i { font-size: 2rem; color: var(--accent-color); margin-bottom: 1rem; }
+        .service-mini h4 { font-size: 1.1rem; color: var(--secondary-color); }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .cta-section h2 { margin-bottom: 1rem; }
+        .cta-section .btn-white {
+            background-color: white;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Footer Specific Logo Overrides for Visibility */
+        .footer-col .logo img {
+            filter: brightness(0) invert(1); /* Makes image white */
+        }
+        .footer-col .brand-blue {
+            color: #60a5fa; /* Lighter Blue for visibility on dark background */
+        }
+        .footer-col .brand-black {
+            color: #e2e8f0; /* White/Grey for visibility on dark background */
+        }
+
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 1.5rem; color: white; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a { color: #94a3b8; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: white; }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .logo { flex-grow: 1; justify-content: center; }
+
+        }
+          nav ul li a {
+            color: #9d75e7;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+         nav ul li { position: relative; }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #f5f5fa;
+            min-width: 220px;
+            padding: 10px 0;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+        }
+
+        nav ul li:hover .dropdown { display: block; }
+
+        .dropdown li a {
+            padding: 10px 20px;
+            display: block;
+            color: #090227 !important;
+            text-transform: capitalize;
+        }
+
+        .dropdown li a:hover {
+            background-color: #052f66;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="https://i.ibb.co/MxM2jmWY/creative.png" alt="Cutting Edge Solutions Logo">
+                <div class="logo-text">
+                    <span class="brand-blue">CUTTING EDGE</span>
+                    <span class="brand-black">solutions</span>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a>Home</a></li>
+                <li><a href="">Services</a>
+                 <ul class="dropdown">
+                    <li><a href="https://epradiodeploy.github.io/cutting-edge-solutions-software-solutionss/">Software Solutions</a></li>
+                    <li><a href="https://epradiodeploy.github.io/cutting-edge-solutions-software-solutions-/">Hardware Solutions</a></li>
+                    <li><a href="https://epradiodeploy.github.io/cutting-edge-solutions-software../">Media Solutions</a></li>
+                    <li><a href="https://epradiodeploy.github.io/cutting-edge-solutions-software-/">Cyber Security</a></li>
+                    <li><a href="https://epradiodeploy.github.io/cutting-edge-solutions-consultancy/">Consultancy</a></li>
+                    <li><a href="https://epradiodeploy.github.io/cutting-edge-solutions-pr-agency/">PR SOLUTIONS</a></li>
+                </ul>
+                </li>
+                <li><a href="https://epradiodeploy.github.io/cutting-edge-solutions-ABOUT/">About</a></li>
+                <li><a href="https://wa.me/2348034176512" class="btn-contact">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Empowering Your Business with Digital Excellence</h1>
+            <p>From custom software and secure networks to professional media production. We provide the comprehensive IT solutions you need to grow.</p>
+            <div class="hero-btns">
+                <a href=https://epradiodeploy.github.io/cutting-edge-solutions-our-services/ class="btn btn-primary">View Our Services</a>
+                <a href="https://wa.me/2348034176512"  class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-container">
+        <div class="section-header">
+            <h2>Why Partner With Us?</h2>
+            <p>We combine technical expertise with creative innovation to deliver results.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fa-solid fa-rocket feature-icon"></i>
+                <h3>Innovation Driven</h3>
+                <p>We stay ahead of the curve, utilizing the latest frameworks and hardware to give you a competitive edge.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-headset feature-icon"></i>
+                <h3>Expert Support</h3>
+                <p>Our dedicated team provides maintenance and support to ensure your infrastructure never fails.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-handshake feature-icon"></i>
+                <h3>Tailored Strategies</h3>
+                <p>We don't do "one size fits all." We analyze your specific needs to build custom solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container services-preview">
+        <div class="section-header">
+            <h2>Our Core Competencies</h2>
+            <p>Everything you need under one roof.</p>
+        </div>
+        
+        <div class="services-strip">
+            <a href="services.html" class="service-mini">
+                <i class="fa-solid fa-code"></i>
+                <h4>Software</h4>
+            </a>
+            <a href="services.html" class="service-mini">
+                <i class="fa-solid fa-server"></i>
+                <h4>Hardware</h4>
+            </a>
+            <a href="services.html" class="service-mini">
+                <i class="fa-solid fa-video"></i>
+                <h4>Media</h4>
+            </a>
+            <a href="services.html" class="service-mini">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h4>Security</h4>
+            </a>
+            <a href="services.html" class="service-mini">
+                <i class="fa-solid fa-briefcase"></i>
+                <h4>Consulting</h4>
+            </a>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <h2>Ready to upgrade your technology?</h2>
+        <p>Let's discuss how we can build your next project together.</p>
+        <a href="services.html" class="btn btn btn-white">Get a Free Quote</a>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <img src="https://i.ibb.co/MxM2jmWY/creative.png" alt="Cutting Edge Solutions Logo">
+                    <div class="logo-text">
+                        <span class="brand-blue">CUTTING EDGE</span>
+                        <span class="brand-black">solutions</span>
+                    </div>
+                </div>
+                <p style="color: #94a3b8; font-size: 0.9rem;">
+                    Providing top-tier digital and infrastructure solutions for modern businesses.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Live Streaming</a></li>
+                    <li><a href="#">Cyber Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">DOLLAREFFIZY@GMAIL.COM</a></li>
+                    <li><a href="#">+2348034176512</a></li>
+                    <li><a href="#">RCCG REDEMPTION CAMP SIMAWA</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 CUTTING EDGE Solutions. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
